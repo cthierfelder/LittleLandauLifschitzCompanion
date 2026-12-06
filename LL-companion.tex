@@ -1,0 +1,705 @@
+% =====================================================================
+%  ll-companion.tex  —  LaTeX template in the typographic style of the
+%  Pergamon / Butterworth-Heinemann English editions of Landau–Lifshitz
+%
+%  Compile with  xelatex  or  lualatex  (preferred: OpenType Times-class
+%  text + matching math), or with  pdflatex  (Type 1 fallback).
+%
+%  Font tiers, chosen automatically:
+%    XeLaTeX/LuaLaTeX:  STIX Two Text + STIX Two Math
+%                       → TeX Gyre Termes + TeX Gyre Termes Math
+%                       → TeX Gyre Termes text + Type 1 Times math
+%    pdfLaTeX:          newtxtext + newtxmath
+%                       → mathptmx
+%  All of these ship with MacTeX / full TeX Live.
+% =====================================================================
+\documentclass[10pt,twoside]{article}
+
+% ---- Page: close to the Pergamon octavo text block -------------------
+\usepackage[paperwidth=156mm,paperheight=234mm,
+            textwidth=128mm,textheight=190mm,
+            inner=15mm,top=20mm,headsep=5mm,footskip=9mm]{geometry}
+\linespread{1.08}                       % ≈ 10/12 pt
+
+% ---- Mathematics packages: must come BEFORE unicode-math -------------
+% (amsthm defines \openbox, and so does unicode-math; loading amsthm
+%  afterwards gives "Command \openbox already defined".)
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{caption}
+\usetikzlibrary{angles,quotes,arrows.meta}
+
+
+% ---- Fonts -----------------------------------------------------------
+\usepackage{iftex}
+\ifpdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \IfFileExists{newtxtext.sty}{%
+    \usepackage{newtxtext}
+    \usepackage{newtxmath}
+  }{%
+    \usepackage{mathptmx}
+  }
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{STIX Two Math}{%
+    \usepackage{unicode-math}
+    \setmainfont{STIX Two Text}
+    \setmathfont{STIX Two Math}
+  }{%
+    \IfFontExistsTF{TeX Gyre Termes Math}{%
+      \usepackage{unicode-math}
+      \setmainfont{TeX Gyre Termes}
+      \setmathfont{TeX Gyre Termes Math}
+    }{%
+      \setmainfont{TeX Gyre Termes}
+      \usepackage{mathptmx}               % Type 1 Times math as last resort
+    }%
+  }
+\fi
+\usepackage{microtype}
+
+% Equations numbered within sections, printed as (14.3) — as in LL.
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+
+% LL conventions
+\renewcommand{\vec}[1]{\mathbf{#1}}      % vectors: bold upright  r, p, v
+\newcommand{\dd}{d}                      % differential: italic d, as printed
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Lag}{L}                     % Lagrangian
+\newcommand{\Ham}{H}                     % Hamiltonian
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\od}[2]{\frac{\dd #1}{\dd #2}}
+
+% ---- Headings in the LL manner ---------------------------------------
+\usepackage{titlesec}
+% Chapter-like heading:  CHAPTER I  /  THE EQUATIONS OF MOTION
+\newcommand{\LLchapter}[2]{%
+  \clearpage
+  \begin{center}
+    \vspace*{18mm}
+    {\normalsize CHAPTER #1}\\[8pt]
+    {\large\MakeUppercase{#2}}
+  \end{center}
+  \vspace{10mm}}
+% Section heading:  §14. Motion in a central field
+\renewcommand{\thesection}{\S\arabic{section}}
+\titleformat{\section}[block]{\centering\normalsize\bfseries}
+            {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{6pt}
+% Allow \section[short]{Title} to set the running head
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE]{\small\thepage\quad\textit{\leftmark}}
+\fancyhead[RO]{\small\textit{\leftmark}\quad\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ \ #1}{}}
+
+% Footnotes with the LL symbols † ‡ instead of numbers
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+% ---- PROBLEMS, as at the end of an LL section -----------------------
+\newcounter{llproblem}[section]
+\newenvironment{problems}{%
+  \par\medskip\begin{center}PROBLEMS\end{center}\par\nobreak\smallskip
+  \setcounter{llproblem}{0}}{\par\medskip}
+\newenvironment{problem}{%
+  \refstepcounter{llproblem}\par\noindent
+  \textsc{Problem} \arabic{llproblem}.\ }{\par}
+\newcommand{\solution}{\par\noindent\textsc{Solution}.\ }
+
+% ---- Companion apparatus: gap entries --------------------------------
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\newcounter{gap}[section]
+% \begin{gap}{ID}{(14.3) \to (14.4)}{integral}  ... \end{gap}
+\newtcolorbox{gap}[3]{%
+  enhanced, breakable, sharp corners,
+  colback=white, colframe=black!60, boxrule=0.4pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={\small\textsc{Gap}\ \ $#2$\hfill
+         \scriptsize\textit{#3}\quad\ttfamily #1},
+  colbacktitle=black!6, coltitle=black, fonttitle=\normalfont}
+\newenvironment{hint}{\par\noindent\textsc{Hint}.\ }{\par}
+\newenvironment{sketch}{\par\noindent\textsc{Sketch}.\ }{\par}
+\newenvironment{derivation}{\par\noindent\textsc{Derivation}.\ }{\par}
+\newenvironment{trap}{\par\noindent\textsc{Trap}.\ }{\par}
+\newenvironment{whyobvious}{\par\noindent\textsc{Why it is ``obvious''}.\ }{\par}
+
+% Intermediate equation labels (a), (b), … inside a derivation
+\newcounter{step}
+\newenvironment{steps}{\setcounter{step}{0}}{}
+\newcommand{\steptag}{\refstepcounter{step}\tag*{(\alph{step})}}
+
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% =====================================================================
+\title{The Little Landau Lifshitz Companion\\[0.3em]
+  \large For the Course of Theoretical Physics, Vol.~I-X}
+\author{C.~Thierfelder}
+\date{}
+
+\begin{document}
+\maketitle
+
+\LLchapter{I}{Volume I - Mechanics, 3\textsuperscript{rd}~ed}
+
+\section[Generalised co-ordinates]{Generalised co-ordinates}
+\begin{itemize}
+\item {\sc Clarification} p.1 {\color{blue}\it If all the co-ordinates and velocities are simultaneously specified, it is known from experience that the state of the system is completely determined and that its subsequent motion can, in principle, be calculated.}
+
+The state is fixed by $(q,\dot q)$ and the subsequent motion is determined: given $q(t_0)$ and $\dot q(t_0)$, the function $q(t)$ for $t > t_0$ is fixed. In particular $\ddot q(t_0)$ is fixed, since it's a property of that function. So there must exist some function $f$ with
+\begin{align*}
+\ddot q = f(q,\dot q,t).
+\end{align*}
+For a second-order equation plus $(q,\dot q)$ at one instant does fix the future motion requires the existence-and-uniqueness theorem for ODEs (Picard–Lindelöf), and it requires $f$ to be smooth enough (Lipschitz in $q,\dot q$).
+\end{itemize}
+
+\section[The principle of least action]{The principle of least action}
+\begin{itemize}
+\item {\sc Clarification} p.1 {\color{blue}\it The necessary condition for $S$ to have a minimum ...}
+
+To see whether there is really a minimum we calculate the second variation.
+Since $\delta S=\int(\partial L/\partial q-\tfrac{d}{dt}\,\partial L/\partial\dot q)\,\delta q\,dt$,
+the second variation is the variation of the Euler--Lagrange expression itself,
+contracted once more with $\delta q$:
+\begin{align*}
+\delta^2 S &= \int_{t_1}^{t_2}\left(\frac{\partial^2 L}{\partial q^2}\delta q+\frac{\partial^2 L}{\partial q\partial\dot{q}}\delta\dot{q}-\frac{d}{dt}\left[\frac{\partial^2 L}{\partial \dot{q}\partial q}\delta q\right]-\frac{d}{dt}\left[\frac{\partial^2 L}{\partial \dot{q}^2}\delta \dot{q}\right]\right)\delta q\,dt\\
+&= \int_{t_1}^{t_2}\left(
+\frac{\partial^2 L}{\partial q^2}\delta q
+-\frac{d}{dt}\left(\frac{\partial^2 L}{\partial \dot{q}\partial q}\right)\delta q
+-\frac{d}{dt}\left(\frac{\partial^2 L}{\partial \dot{q}^2}\right)\delta\dot{q}-\frac{\partial^2 L}{\partial \dot{q}^2}\delta\ddot{q}\right)\delta q\,dt\\
+&= \int_{t_1}^{t_2}\left(
+\frac{\partial^2 L}{\partial q^2}-\frac{d}{dt}\left(\frac{\partial^2 L}{\partial \dot{q}\partial q}\right)\right)(\delta q)^2\,dt
+-\int_{t_1}^{t_2}
+\frac{d}{dt}\left(\frac{\partial^2 L}{\partial \dot{q}^2}\delta\dot{q}\right)\delta q\,dt\\
+&= \int_{t_1}^{t_2}\left(
+\frac{\partial^2 L}{\partial q^2}-\frac{d}{dt}\left(\frac{\partial^2 L}{\partial \dot{q}\partial q}\right)\right)(\delta q)^2\,dt
++\int_{t_1}^{t_2}
+\frac{\partial^2 L}{\partial \dot{q}^2}(\delta\dot{q})^2\,dt
+\end{align*}
+where in the second line the two mixed terms cancel because
+$\partial^2 L/\partial q\,\partial\dot q=\partial^2 L/\partial\dot q\,\partial q$,
+and in the last line we integrated by parts using $\delta q(t_1)=\delta q(t_2)=0$.
+
+The second term can be made arbitrarily large and positive by a rapid oscillation of
+$\delta q$ with small amplitude, since $\partial^2 L/\partial\dot q^2=m>0$. Hence the action can never be a maximum. For a sufficiently short interval the same term
+dominates and the extremum is a minimum; for longer intervals the first term, with $\partial^2 L/\partial q^2=-U''$, can win and the true path is a saddle.
+For the harmonic oscillator the change occurs at $t_2-t_1=\pi/\omega$, half a period.
+
+\item {\sc Clarification} p.4 {\color{blue}\it ...differing by the total derivative with respect to time of some function $f(q,t)$ of co-ordinates and time}
+
+Why $f(q,t)$ and not $f(q,\dot q,t)$ can be see immediately - as the new Lagrangian 
+\begin{align*}
+L'= L + \frac{\partial f}{\partial q}\dot q + \frac{\partial f}{\partial \dot q}\ddot q + \frac{\partial f}{\partial t}
+\end{align*}
+would contain $\ddot q$, which §1 excluded.
+
+
+\end{itemize}
+
+\section[Galileo's relativity principle]{Galileo's relativity principle}
+\begin{itemize}
+\item none
+\end{itemize}
+
+\section[The Lagrangian for a free particle]{The Lagrangian for a free particle}
+\section[The Lagrangian for a system of particles]{The Lagrangian for a system of particles}
+\section[Energy]{Energy}
+\section[Momentum]{Momentum}
+\section[Centre of mass]{Centre of mass}
+\section[Angular momentum]{Angular momentum}
+\section[Mechanical similarity]{Mechanical similarity}
+\setcounter{section}{10}% the next \section is §11 in the book
+
+\section[Motion in one dimension]{Motion in one dimension}
+
+\begin{itemize}
+\item {\sc Gap} p.24: {\color{blue}\it ... It is not even necessary to write down the equation of motion; we can start from the first integral of this equation, which gives the law of conservation of energy.}
+
+A first integral of a differential equation is a function of the unknowns and their derivatives that stays constant along every solution (conserved quatity). From the Euler-Lagrange equations (2.6) can we derive the explicit form of equation of motion
+$$
+m\ddot{x}=-U'(x)
+$$
+and see
+\begin{align*}
+m\dot x\ddot x = -U'(x)\,\dot x
+\;\;\Longleftrightarrow&\;\;
+\frac{d}{dt}\Bigl(\tfrac12 m\dot x^2\Bigr) = -\frac{d}{dt}\,U(x)\\
+\;\;\Longrightarrow&\;\;
+\tfrac12 m\dot x^2 + U(x) =\text{const}\equiv E .
+\end{align*}
+
+\item {\sc Counterexample} p.24: {\color{blue}\it ... If the
+region of the motion is limited on only one side, ..., then the motion is infinite and the particle goes to infinity.}
+
+Assume: $U(x)=-x^2, E=0, t_0=0, x_0=1$ and moving to the left
+\begin{align*}
+\frac{1}{2}m\left(\frac{dx}{dt}\right)^2&=x^2\rightarrow\frac{dx}{dt}=\sqrt{\frac{2}{m}}(\pm x)\overset{\dot{x}<0}{=}-\sqrt{\frac{2}{m}}x\\
+t(0) &= \sqrt{\frac{m}{2}}\int_1^0\frac{\dd x}{-x}+t(x_0)\\
+  &= -\sqrt{\frac{m}{2}}[\log(0)-\log(1)]+t(x_0)\\
+  &=+\infty
+\end{align*}
+Therefore the particle will reach the (unstable) equilibrium  $x=0$ at time $+\infty$ and will NOT go to infinity.
+
+\item {\sc Extension} p.26 {\color{red} Taylor expansion of (11.5)}\\
+Let's assume the potential has a minimum the origin and can be expressed as 
+\begin{align*}
+U(x)&=u_2x^2+u_3x^3+u_4x^4+...
+\equiv u_2y^2\qquad \text{with }\qquad y=x\sqrt{1+\frac{u_3}{u_2}x+\frac{u_4}{u_2}x^2+...}.
+\end{align*}
+so the turning points are $y_{1,2}=\pm\sqrt{E/u_2}$. Now lets assume we can write the inverse $x(y)$
+\begin{align*}
+x=y+c_2y^2+c_3y^3+c_4y^4+...
+\end{align*}
+then we can insert the series expansion of $x$ into $y$ and to a subsequent series expansion
+\begin{align*}
+y&=x\sqrt{1+\frac{u_3}{u_2}x+\frac{u_4}{u_2}x^2+...}\\
+&=(y+c_2y^2+...)\sqrt{1+\frac{u_3}{u_2}(y+c_2y^2+...)+\frac{u_4}{u_2}(y+c_2y^2+...)^2+...}\\
+&=y+\left(c_2+\frac{u_3}{2u_2}\right)y^2+
+\left(\frac{8c_3u_2^2+8c_2u_2u_3-u_3^2+4u_2u_4}{8u_2^2}\right)y^3+...
+\end{align*}.
+As the coefficients of the higher order $y$ terms of the RHS need to vanish we obtain
+\begin{align*}
+c_2&=-\frac{u_3}{2u_2},\qquad 
+c_3=\frac{5u_3^2}{8u_2^2}-\frac{u_4}{2u_2},\qquad 
+c_4=-\frac{u_3^3}{u_2^3}+\frac{3u_3u_4}{2u_2^2}-\frac{u_5}{2u_2}\\
+c_5&=\frac{231u_3^4}{128u_2^4}-\frac{63u_3^2u_4}{16u_2^3}+\frac{7u_4^2}{8u_2^2}+\frac{7u_3u_5}{4u_2^2}-\frac{u_6}{2u_2}, \quad...
+\end{align*}
+Now we can substitute this into (11.5)
+\begin{align*}
+T(E)&=\sqrt{2m}\int^{x_2(E)}_{x_1(E)}\frac{dx}{\sqrt{E-U(x)}}\\
+&=\sqrt{\frac{2m}{E}}\int^{+\sqrt{E/u_2}}_{-\sqrt{E/u_2}}\frac{\frac{dx}{dy}dy}{\sqrt{1-\frac{u_2}{E}y^2}}\\
+&=\sqrt{\frac{2m}{E}}\int^{+\sqrt{E/u_2}}_{-\sqrt{E/u_2}}\frac{(1+2c_2y+3c_3y^2+4c_4y^3+...)dy}{\sqrt{1-\frac{u_2}{E}y^2}}
+\end{align*}
+where the uneven terms vanish because of the antisymmetric integrands.
+\begin{align*}
+T(E)&=\sqrt{\frac{2m}{E}}\sum_{k=0}^\infty(2k+1)c_{2k+1}\int^{+\sqrt{E/u_2}}_{-\sqrt{E/u_2}}\frac{y^{2k}dy}{\sqrt{1-\frac{u_2}{E}y^2}}\\
+&=\pi\sqrt{\frac{2m}{u_2}}\left[1+\frac{3c_3}{2u_2}E+\frac{15c_5}{8u_2^2}E^2+\frac{35c_7}{16u_2^3}E^3+\frac{315c_9}{128u_2^4}E^4\dots\right]\\
+&= T_0\left[1+\left(\frac{15u_3^2}{16u_2^3}-\frac{3u_4}{4u_2^2}\right)E+
+\left(\frac{3465u_3^4}{1024u_2^6}-\frac{945u_3^2u_4}{128u_2^5}+\frac{105(u_4^2+2u_3u_5)}{64u_2^4}-\frac{15u_6}{16u_2^3}\right)E^2+O(E^3)\right],
+\end{align*}
+where $T_0=\pi\sqrt{2m/u_2}=2\pi/\omega_0$ is the period of the harmonic approximation, $\omega_0^2=2u_2/m$. The first-order term agrees with the frequency shift (28.13) obtained in §28 by a different route, with $\alpha=3u_3/m$,
+$\beta=4u_4/m$ and $a^2=E/u_2$.
+
+The integrals of the even terms are evaluated via
+\begin{align*}
+\int_{-y_0}^{y_0}\frac{y^{2k}\,dy}{\sqrt{1-y^2/y_0^2}} \;\overset{y=y_0\sin\theta}{=}\; y_0^{2k+1}\int_{-\pi/2}^{\pi/2}\sin^{2k}\theta\,d\theta = \pi\,y_0^{2k+1}\,\frac{(2k-1)!!}{(2k)!!}
+\end{align*}
+
+
+
+\end{itemize}
+
+
+{\color{green}
+\begin{problem}
+Determine the period of oscillation of a particle of mass $m$ in the
+potential $U = A\abs{x}^{n}$ as a function of its energy.\footnote{In the
+book this is one of the worked problems of the section; the statement here
+is paraphrased.}
+\solution
+Scale $x = (E/A)^{1/n}\,\xi$ in~\ref{st:b} to get
+$T = 2\sqrt{2m}\,E^{\frac1n-\frac12} A^{-1/n}
+     \int_{0}^{1}\frac{\dd\xi}{\sqrt{1-\xi^{n}}}$,
+and the remaining integral is a Beta function,
+$\tfrac1n B\!\left(\tfrac1n,\tfrac12\right)$.
+\end{problem}
+}
+
+
+\section[Motion in one dimension]{Determination of the potential energy from the period of oscillation}
+
+
+\begin{itemize}
+\item {\sc Gap} p.28: {\color{blue}\it If both sides of this equation are divided by $\sqrt{\alpha-E}$, where $\alpha$ is a parameter with respect to $E$ ...}
+
+The inverse Abel transform is used here - it is defined by
+\begin{align*}
+  f(y) &= \int_0^y \frac{g(t)\,dt}{(y-t)^{\alpha}} \\
+  \Leftrightarrow g(t) &= \frac{\sin(\pi\alpha)}{\pi}\,\frac{d}{dt}
+          \int_0^t \frac{f(y)\,dx}{(t-y)^{1-\alpha}} 
+        = \frac{\sin(\pi\alpha)}{\pi}
+          \left[\int_0^t \frac{df}{dy}\,\frac{dy}{(t-y)^{1-\alpha}}
+          + \frac{f(0)}{t^{1-\alpha}}\right]. \nonumber
+\end{align*}
+Now set $\frac{1}{\pi}df=\sqrt{2m}(dx_2-dx_1)$, $t=E$, $y=U$, $g(t)=T(E)$, $\alpha=1/2$ and $U(0)=0$ we can see that $T(E)$ has the same form as $g(t)$ 
+\begin{align*}
+T(E)&=\frac{\sin(\pi/2)}{\pi} \left[\int_0^E \frac{dx_2-dx_1}{dU}\,\frac{dU}{(E-U)^{1/2}} + \frac{U(0)}{E^{1/2}}\right]
+\end{align*}
+then $f(y)$ can be written as
+\begin{align*}
+\rightarrow \pi\sqrt{2m}[x_2(U)-x_1(U)]&=\int_0^U\frac{T(E)\,dE}{(U-E)^{1/2}}\\
+x_2(U)-x_1(U)&=\frac{2}{ \pi\sqrt{2m}}\int_0^U\frac{T(E)\,dE}{(U-E)^{1/2}}
+\end{align*}
+
+
+\item {\sc Gap} p.28: {\color{blue}\it ... changing the order of integration,} 
+
+\begin{figure}[!h]
+\begin{center}
+\begin{tikzpicture}[scale=0.58, >={Stealth[length=2.2mm]}, font=\normalsize]
+  % scale= shrinks the geometry only; text stays at the document's size.
+  % 0.68 makes the pair about 10 cm wide; use ~0.80 for \textwidth of 118 mm.
+  % ---- parameters ------------------------------------------------------
+  \def\T{4.2}        % the upper limit alpha (square side)
+  \def\w{0.40}       % strip width
+  \def\ta{2.0}       % vertical strips (left):    first position
+  \def\tc{0.7*\T}    %                            second position
+  \def\ha{1.3}       % horizontal strips (right): first position
+  \def\hc{0.55*\T}   %                            second position
+  \def\gap{7.8}      % horizontal offset of the right panel
+  \def\X{E}          % horizontal variable
+  \def\Y{U}          % vertical variable
+  \def\lo{0}         % lower limit
+  \def\up{\alpha}    % upper limit
+
+  % ---- the two panels: \m = v (vertical strips) or h (horizontal) -------
+  \foreach \m/\dx in {v/0, h/\gap} {
+    \begin{scope}[shift={(\dx,0)}]
+      % integration region
+      \fill[black!8] (0,0) -- (\T,0) -- (\T,\T) -- cycle;
+      % strips, clipped so their ends run along the diagonal
+      \begin{scope}
+        \clip (0,0) -- (\T,0) -- (\T,\T) -- cycle;
+        \if\m v
+          \fill[black!28] (\ta-\w/2,0) rectangle (\ta+\w/2,\T);
+          \fill[black!28] (\tc-\w/2,0) rectangle (\tc+\w/2,\T);
+        \else
+          \fill[black!28] (0,\ha-\w/2) rectangle (\T,\ha+\w/2);
+          \fill[black!28] (0,\hc-\w/2) rectangle (\T,\hc+\w/2);
+        \fi
+      \end{scope}
+      \if\m v
+        \draw[dashed] (\ta-\w/2,0) -- (\ta-\w/2,\ta-\w/2);
+        \draw[dashed] (\ta+\w/2,0) -- (\ta+\w/2,\ta+\w/2);
+        \draw[dashed] (\tc-\w/2,0) -- (\tc-\w/2,\tc-\w/2);
+        \draw[dashed] (\tc+\w/2,0) -- (\tc+\w/2,\tc+\w/2);
+      \else
+        \draw[dashed] (\ha-\w/2,\ha-\w/2) -- (\T,\ha-\w/2);
+        \draw[dashed] (\ha+\w/2,\ha+\w/2) -- (\T,\ha+\w/2);
+        \draw[dashed] (\hc-\w/2,\hc-\w/2) -- (\T,\hc-\w/2);
+        \draw[dashed] (\hc+\w/2,\hc+\w/2) -- (\T,\hc+\w/2);
+      \fi
+      % axes, square, diagonal
+      \draw[->] (0,0) -- (\T+1.0,0) node[below] {$\X$};
+      \draw[->] (0,0) -- (0,\T+0.9) node[left]  {$\Y$};
+      \node[below left] at (0,0) {$\lo$};
+      \draw (\T,0) -- (\T,\T) -- (0,\T);
+      \draw (0,0) -- (\T+0.8,\T+0.8);
+      \node[below] at (\T,0) {$\up$};
+      \node[left]  at (0,\T) {$\up$};
+      \draw[->] (\T+1.0,\T+0.1) node[below right] {$\X=\Y$} -- (\T+0.55,\T+0.5);
+      % strip label and caption
+      \if\m v
+        \node (lab) at (0.35*\T,0.74*\T) {$\displaystyle d\X\!\int_{\lo}^{\X}\! d\Y$};
+        \draw[->, shorten <=2pt] (lab.south) -- (\ta-0.05,\ta-0.4);
+        \node[below] at (0.5*\T,-0.6)
+          {$\displaystyle\int_{\lo}^{\up}\! d\X\!\int_{\lo}^{\X}\! d\Y$};
+      \else
+        \draw[->] (\T+1.1,\ha+0.8) node[right] {$\displaystyle d\Y\!\int_{\Y}^{\up}\! d\X$}
+                  -- (\T-0.25,\ha+0.1);
+        \node[below] at (0.5*\T,-0.6)
+          {$\displaystyle\int_{\lo}^{\up}\! d\Y\!\int_{\Y}^{\up}\! d\X$};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{}
+\label{fig:1-12_int}
+\end{center}
+\end{figure}
+
+\item Integral p.28: {\color{blue}\it The integral over $E$ is elementary; its value is $\pi$} 
+
+With the substitution $y = E - \frac{\alpha+U}{2}$, so that
+$(\alpha-E)(E-U) = \left(\frac{\alpha-U}{2}\right)^2 - y^2$, we obtain a standard integral
+\begin{align*}
+\int_U^\alpha \frac{dE}{\sqrt{(\alpha-E)(E-U)}}
+  &= \int_{-\frac{\alpha-U}{2}}^{\frac{\alpha-U}{2}}
+     \frac{dy}{\sqrt{\left(\frac{\alpha-U}{2}\right)^2 - y^2}}
+   = \left.\arcsin\frac{2y}{\alpha-U}\right|_{-\frac{\alpha-U}{2}}^{\frac{\alpha-U}{2}} \\
+  &= \arcsin 1 - \arcsin(-1) = \pi .
+\end{align*}
+
+\end{itemize}
+
+
+\section[The reduced mass]{The reduced mass}
+
+\begin{itemize}
+\item {\sc Short calculation} p.29: {\color{blue}\it These two equations give}
+
+\begin{align*}
+m_1\mathbf{r}_1 + m_2(\mathbf{r}_1 - \mathbf{r}) = 0 \quad
+&\rightarrow\quad \mathbf{r}_1=\frac{m_2}{m_1+m_2}\mathbf{r}\\
+&\rightarrow\quad \dot{\mathbf{r}}_1=\frac{m_2}{m_1+m_2}\dot{\mathbf{r}}\\
+\frac{1}{2}m_1\dot{\mathbf{r}}_1{}^2 + \frac{1}{2}m_2\dot{\mathbf{r}}_2{}^2 
+&= \frac{1}{2}\frac{m_1m_2{}^2+m_1{}^2m_2}{(m_1+m_2)^2}\dot{\mathbf{r}}^2
+= \frac{1}{2}\frac{m_1m_2(m_1+m_2)}{(m_1+m_2)^2}\dot{\mathbf{r}}^2
+\end{align*}
+
+\end{itemize}
+
+\section[Motion in a central field]{Motion in a central field}
+
+\begin{itemize}
+\item {\sc Gap} p.31: {\color{blue}\it Hence ...}
+
+The sign is that of $\dot r$: minus while $r$ decreases, plus while it increases,
+changing at each turning point, where the radicand vanishes, i.e. at the roots of
+$E=U(r)+M^{2}/2mr^{2}$. In (14.6), $t=\int dr/\sqrt{\dots}$, the sign must be chosen
+accordingly on each monotone stretch of the motion.
+\begin{align*}
+\dot{r}\equiv\frac{dr}{dt}=\pm\sqrt{\frac{2}{m}[E-U(r)]-\frac{M^2}{m^2r^2}}
+\end{align*}
+
+\item {\sc Counterexample} p.32: {\color{blue}\it If the range of r has two limits $r_\text{min}$ and $r_\text{max}$, the motion is finite and the path lies entirely within the annulus bounded by the circles $r = r_\text{max}$ and
+$r = r_\text{min}$.}
+
+With a potential $U(r)=-1/r^4$ we end up with the following situation (Fig.~\ref{fig:1-14_ueff})
+
+\begin{figure}[!h]
+\begin{center}
+\begin{tikzpicture}[x=1.3cm, y=6cm, >=stealth]
+% axes
+  \draw[->] (0,-0.21) -- (0,0.37) node[right] {$U_{\mathrm{eff}}$};
+  \draw[->] (0,0) -- (4.85,0) node[below] {$r$};
+
+  % energy levels (E_1 broken across the forbidden region)
+  \draw[dashed, gray] (0,0.25) -- (4.5,0.25)
+        node[right, black] {$E_{\mathrm{crit}}$};
+  \draw[dashed, gray] (0,0.15) -- (1.1069,0.15);
+  \draw[dashed, gray] (2.3327,0.15) -- (4.5,0.15)
+        node[right, black] {$E_1$};
+
+  % effective potential U = 1/r^2 - 1/r^4
+  \draw[thick, domain=0.9242:4.5, samples=200, smooth]
+        plot (\x, {1/\x^2 - 1/\x^4});
+
+  % maximum of U_eff (r_crit = sqrt 2)
+  \fill (1.4142,0.25) circle (1.2pt)
+		  node[above]  {\small $r_{\mathrm{crit}}$};
+
+  % turning points
+  \fill (1.1069,0.15) circle (1.2pt)
+        node[above left]  {\small $r_{\mathrm{min}}$};
+  \fill (2.3327,0.15) circle (1.2pt)
+        node[above right] {\small $r_{\mathrm{max}}$};
+\end{tikzpicture}
+\caption{}
+\label{fig:1-14_ueff}
+\end{center}
+\end{figure}
+\begin{enumerate}
+\item If $0<E<E_\text{crit}$ the motion depends on the initial condition: if $r_0>r_\text{max}$ the motion is infinite and for $r_0<r_\text{min}$ the particle will fall into the origin
+\item If $E=E_\text{crit}$ there is a double root: depending on $r_0$ and the sign of $\dot{r}_0$ the particle will spiral towards or away from the unstable circular orbit at $r_\text{crit}$ 
+\end{enumerate}
+
+\item {\sc Small Extension} p.32: {\color{blue}\it They are those in which the potential energy of the particle varies as $1/r$ or as $r^2$.}
+
+The $1/r$ potential is the well known Kepler problem (or Coulomb scattering) but lets investigate the $r^2$ case.
+\begin{align*}
+\phi
+&= \int \frac{M\,\mathrm{d}r/r^{2}}{\sqrt{\left\{2m\left[E - U(r)\right] - M^{2}/r^{2}\right\}}} + \text{constant}\\
+&\overset{U=\alpha r^2}{=} \int \frac{M\,\mathrm{d}r/r^{2}}{\sqrt{2mE - 2m\alpha r^{2} - \dfrac{M^{2}}{r^{2}}}} + \text{const}\\
+&\overset{u=1/r^2}{=} -\frac{1}{2}\int \frac{M\,\mathrm{d}u}{\sqrt{2mEu - 2m\alpha - M^{2}u^{2}}} + \text{const}\\
+&= -\frac{1}{2}\int \frac{\mathrm{d}u}{\sqrt{\dfrac{m^{2}E^{2}}{M^{4}} - \dfrac{2m\alpha}{M^{2}}
+      - \left(u - \dfrac{mE}{M^{2}}\right)^{2}}} + \text{const}\\
+&= \frac{1}{2}\arccos\frac{u - \dfrac{mE}{M^{2}}}{\sqrt{\dfrac{m^{2}E^{2}}{M^{4}} - \dfrac{2m\alpha}{M^{2}}}} + \text{const}\\
+&= \frac{1}{2}\arccos\frac{1/r^2 - mE/M^2}{\sqrt{\dfrac{m^{2}E^{2}}{M^{4}} - \dfrac{2m\alpha}{M^{2}}}} + \text{const}.
+\end{align*}
+So every orbit in this potential is an ellipse, but centred on the force centre rather than with the force centre at a focus. 
+
+\end{itemize}
+
+\section[Kepler's problem]{Kepler's problem}
+\begin{itemize}
+\item {\sc Integral} p.36: {\color{blue}\it The shape of the path is obtained from the general formula (14.7). Substituting there $U = -\alpha/r$ and effecting the elementary integration, we have ...}
+\begin{align*}
+\phi
+&= \int \frac{M\,\mathrm{d}r/r^{2}}{\sqrt{\left\{2m\left[E - U(r)\right] - M^{2}/r^{2}\right\}}} + \text{constant}\\
+&\overset{U=-\alpha/r}{=} \int \frac{M\,\mathrm{d}r/r^{2}}{\sqrt{2mE + \dfrac{2m\alpha}{r} - \dfrac{M^{2}}{r^{2}}}} + \text{const}\\
+&\overset{u=1/r}{=} -\int \frac{M\,\mathrm{d}u}{\sqrt{2mE + 2m\alpha u - M^{2}u^{2}}} + \text{const}\\
+&= -\int \frac{\mathrm{d}u}{\sqrt{\dfrac{2mE}{M^{2}} + \dfrac{m^{2}\alpha^{2}}{M^{4}}
+      - \left(u - \dfrac{m\alpha}{M^{2}}\right)^{2}}} + \text{const}\\
+&= \arccos\frac{u - m\alpha/M^2}{\sqrt{\dfrac{2mE}{M^{2}} + \dfrac{m^{2}\alpha^{2}}{M^{4}}}} + \text{const}\\
+&= \arccos\frac{1/r - m\alpha/M^2}{\sqrt{\dfrac{2mE}{M^{2}} + \dfrac{m^{2}\alpha^{2}}{M^{4}}}} + \text{const}
+\end{align*}
+
+\item {\sc Small Calculation} p.36: {\color{blue}\it we can write the equation of the path as ...}
+\begin{align*}
+\cos\phi
+&=\frac{\frac{M}{r}-\frac{m\alpha}{M}}{\sqrt{2mE+\frac{m^2\alpha^2}{M^2}}}\frac{\frac{M}{m\alpha}}{\sqrt{\frac{M^2}{m^2\alpha^2}}}
+=\frac{\frac{M^2}{m\alpha r}-1}{\sqrt{\frac{2EM^2}{m^2\alpha^2}+1}}
+=\frac{\frac{p}{r}-1}{e}\quad\to\quad\frac{p}{r}=1+e\cos\phi
+\end{align*}
+
+
+\item {\sc Clarification} p.36: {\color{blue}\it This is the equation of a conic section with one focus at the origin}
+
+% preamble: \usepackage{booktabs, amsmath}
+\begin{table}[!h]
+  \centering
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}l l l l@{}}
+    \hline\hline
+    Energy & Eccentricity & Orbit & Size \\
+    \hline\hline
+    $E = U_\text{eff,min} = -\dfrac{m\alpha^2}{2M^2}$ & $e = 0$       & circle    & $r = p$ \\[4pt]
+    $U_\text{eff,min} < E < 0$                          & $0 < e < 1$   & ellipse   & $a = \dfrac{p}{1-e^2} = \dfrac{\alpha}{2\lvert E\rvert}$ \\[4pt]
+    $E = 0$                                             & $e = 1$       & parabola  & $r_\text{min} = p/2$ \\
+    $E > 0$                                             & $e > 1$       & hyperbola & $a = \dfrac{p}{e^2-1} = \dfrac{\alpha}{2E}$ \\
+    \hline\hline
+  \end{tabular}
+  \caption{Kepler orbits $p/r = 1 + e\cos\phi$, with $p = M^2/m\alpha$ and
+           $e = \sqrt{1 + 2EM^2/m\alpha^2}$.}
+  \label{tab:kepler-orbits}
+\end{table}
+
+Lets proof this by checking the gardener construction (distance of focus $F$ to periphery to other focus $F'$ is constant). 
+\begin{figure}[!h]
+\begin{center}
+\begin{tikzpicture}[scale=0.8, >={Stealth[length=2.2mm]}, font=\normalsize]
+  % parameters: a = 3, e = 0.6  =>  b = 2.4, ae = 1.8, p = a(1-e^2) = 1.92
+  \def\a{3} \def\b{2.4} \def\ae{1.8} \def\ph{110}
+  \pgfmathsetmacro{\r}{1.92/(1+0.6*cos(\ph))}
+  % axes and ellipse (centre at (-ae,0), focus F at origin)
+  \draw[->, black!50] (-5.3,0) -- (2.2,0) node[right] {$x$};
+  \draw[thick] (-\ae,0) ellipse [x radius=\a, y radius=\b];
+  % points
+  \coordinate (F)  at (0,0);
+  \coordinate (F2) at (-2*\ae,0);
+  \coordinate (C)  at (-\ae,0);
+  \coordinate (P)  at (\ph:\r);
+  \coordinate (X)  at (1,0);
+  % sides of the triangle
+  \draw[very thick, blue!70!black] (F) -- node[pos=0.55, right=1pt] {$L_1=r$} (P);
+  \draw[very thick, red!70!black]  (F2) -- node[pos=0.5, above left=-1pt] {$L_2$} (P);
+  \draw[very thick, black!70] (F2) -- node[pos=0.5, below=2pt] {$\frac{2pe}{1-e^2}$} (F);
+  % angles
+  \pic[draw, ->, "$\phi$", angle radius=6mm, angle eccentricity=1.45] {angle = X--F--P};
+  \pic[draw, "$\pi-\phi$", angle radius=10mm, angle eccentricity=1.55] {angle = P--F--F2};
+  % markers and labels
+  \foreach \pt in {F,F2,P} \fill (\pt) circle (1.5pt);
+  \fill[black!50] (C) circle (1pt) node[above=1pt, black!60] {};
+  \node[below right=1pt] at (F) {$F$};
+  \node[below left=1pt]  at (F2) {$F'$};
+  \node[above=2pt] at (P) {$P$};
+  \fill (1.2,0) circle (1.2pt); \node[below right=1pt, black!60, font=\small] at (1.2,0) {pericentre};
+  % cosine theorem
+\end{tikzpicture}
+\caption{Kepler ellipse}
+\end{center}
+\end{figure}
+
+If claim that (for $0\le e<1$) a second focus $F'$ is at $-\frac{2pe}{1-e^2}$ then we can use the cosine law and see
+\begin{align*}
+L_1+L_2&=\underbrace{r}_{=L_1}+\underbrace{\sqrt{r^2+\left(\frac{2pe}{1-e^2}\right)^2-2r\frac{2pe}{1-e^2}\cos(\pi-\phi)}}_{=L_2}\\
+&\overset{er\cos\phi=p-r}=r+\sqrt{r^2+\left(\frac{2pe}{1-e^2}\right)^2+\frac{4p(p-r)}{1-e^2}}\\
+&=r+\sqrt{r^2+\left(\frac{2pe}{1-e^2}\right)^2+\frac{4p^2}{1-e^2}-\frac{4pr}{1-e^2}}\\
+&=r+\sqrt{r^2+\left(\frac{2p}{1-e^2}\right)^2-\frac{4pr}{1-e^2}}
+=r+\left(\frac{2p}{1-e^2}-r\right)=\frac{2p}{1-e^2}
+\end{align*}
+which is a constant. So we have shown the orbit is an ellipse. We further see
+\begin{align*}
+r_\text{min}=r(\phi=0)=\frac{p}{1+e}\quad r_\text{max}=r(\phi=\pi)=\frac{p}{1-e}\quad\rightarrow r_\text{min}+r_\text{max}=\frac{2p}{1-e^2}\equiv2a
+\end{align*}
+so $a=\frac{p}{1-e^2}$.
+
+\item {\sc Small Calculation} p.37: {\color{blue}\it and by using the formulae (15.6) we find ...}
+\begin{align*}
+M\overset{(15.4)}{=}2m\frac{\pi ab}{T}\quad\to\quad T=\frac{2\pi mab}{M}
+=\frac{2\pi m}{M}\frac{\alpha}{2|E|}\frac{M}{\sqrt{2m|E|}}=\pi\alpha\sqrt{\frac{m}{2|E|^3}}
+\end{align*}
+
+\item {\sc Integral} p.37: {\color{blue}\it  With a and e given by (15.6) and (15.4) we can write the integral (14.6) for the time as ...}
+
+With $E=-|E|, a=\frac{\alpha}{2|E|}$ and 
+\begin{align*}
+e^2=1+\frac{2EM^2}{m\alpha^2}=1-\frac{2|E|M^2}{m\alpha^2}\quad\to\quad\frac{m^2\alpha^2}{2Mm|E|}=\frac{1}{1-e^2}
+\end{align*}
+we see
+\begin{align*}
+t&=\int\frac{dr}{\sqrt{\frac{2}{m}[E+\alpha/r]-\frac{M^2}{m^2r^2}}}
+=\sqrt{\frac{m}{2|E|}}\int\frac{r\,dr}{\sqrt{[-r^2+\alpha r/|E|]-\frac{M^2}{2m|E|}}}\\
+&=\sqrt{\frac{ma}{\alpha}}\int\frac{r\,dr}{\sqrt{[-r^2+2ar]-a^2+a^2-\frac{M^2}{2m|E|}}}\\
+&=\sqrt{\frac{ma}{\alpha}}\int\frac{r\,dr}{\sqrt{-(r-a)^2+a^2\left(1-\frac{M^2}{2ma^2|E|}\right)}}\\
+&=\sqrt{\frac{ma}{\alpha}}\int\frac{r\,dr}{\sqrt{-(r-a)^2+a^2\left(1-\frac{2|E|M^2}{m\alpha^2}\right)}}\\
+&=\sqrt{\frac{ma}{\alpha}}\int\frac{r\,dr}{\sqrt{-(r-a)^2+a^2e^2}}\\
+&=\sqrt{\frac{ma}{\alpha}}\int\frac{a^2e(1-e\cos\xi)\sqrt{1-\cos^2\xi}d\xi}{\sqrt{a^2e^2(1-\cos^2\xi)}}\qquad\qquad \frac{dr}{d\xi}=ae\sin\xi=ae\sqrt{1-\cos^2\xi}\\
+&=\sqrt{\frac{ma^3}{\alpha}}\int(1-e\cos\xi)d\xi\\
+&=\sqrt{\frac{ma^3}{\alpha}}(\xi-e\sin\xi)+\text{const.}
+\end{align*}
+
+\item {\sc Integral} p.38: {\color{blue}\it  Entirely similar calculations for the hyperbolic orbits give ...}
+\newline{\color{green}\bf ToDo}
+\end{itemize}
+
+
+\section[Problems]{Problem}
+\begin{itemize}
+\item {\sc Problem 5-1} 
+\item {\sc Problem 5-2} 
+\item {\sc Problem 5-3} 
+\item {\sc Problem 5-4} 
+
+\item {\sc Problem 7-1} 
+
+\item {\sc Problem 8-1} 
+
+\item {\sc Problem 9-1} 
+\item {\sc Problem 9-2} 
+
+\item {\sc Problem 10-1} 
+\item {\sc Problem 10-2}
+
+\item {\sc Problem 11-1} 
+\item {\sc Problem 11-2}
+
+\item {\sc Problem 13-1}
+
+\item {\sc Problem 14-1}
+Lagrangian with two coordinates $\theta,\phi$
+\begin{align*}
+L=\frac{ml^2}{2}(\dot{\theta}^2+\dot{\phi}^2\sin^2\theta)-mgl(1-\cos\theta)
+\end{align*}
+First integrals - conserved quantities ($L$ does not depend on $t$ and $\phi$)
+\begin{itemize}
+\item energy $E=\frac{ml^2}{2}(\dot{\theta}^2+\dot{\phi}^2\sin^2\theta)+mgl(1-\cos\theta)$
+\item angular momentum $p_\phi=ml^2\dot{\phi}\sin^2\theta$
+\end{itemize}
+then
+\begin{align*}
+\dot\phi&=\frac{p_\phi}{ml^2\sin^2\theta}\\
+\dot{\theta}^2&=\frac{2}{ml^2}\left[E+mgl\cos\theta\right]-\frac{p_\phi^2}{m^2l^4\sin^2\theta}\\
+\rightarrow t-t_0&=\pm\int_{\theta_0}^\theta\frac{d\theta'}{\sqrt{\dfrac{2}{ml^2}\left[E+mgl\cos\theta'\right]-\frac{p_\phi^2}{m^2l^4\sin^2\theta'}}}\\
+\phi-\phi_0&=\pm\int_{\theta_0}^{\theta}\frac{p_\phi}{ml^2\sin^2\theta'}\,
+\frac{d\theta'}{\sqrt{\dfrac{2}{ml^2}\left[E+mgl\cos\theta'\right]-\dfrac{p_\phi^2}{m^2l^4\sin^2\theta'}}}
+\end{align*}
+\item {\sc Problem 14-2} 
+\item {\sc Problem 14-3} 
+
+\item {\sc Problem 15-1} 
+\item {\sc Problem 15-2} 
+\item {\sc Problem 15-3} 
+\end{itemize}
+
+
+\LLchapter{II}{Volume II - The classical theory of fields, 4\textsuperscript{th}~ed}
+\LLchapter{III}{Volume III - Quantum Mechanics (Non-relativistic Theory), 3\textsuperscript{rd}~ed}
+\LLchapter{IV}{Volume IV - Quantum Electrodynamics, 2\textsuperscript{nd}~ed}
+\LLchapter{V}{Volume V - Statistical Physics - Part 1, 2\textsuperscript{nd}~ed}
+\LLchapter{VI}{Volume VI - Fluid Mechanics, 3\textsuperscript{rd}~ed}
+\LLchapter{VII}{Volume VII - Theory Of Elasticity, 3\textsuperscript{rd}~ed}
+\LLchapter{VIII}{Volume VIII - Electrodynamics Of Continuous Media, 2\textsuperscript{nd}~ed}
+\LLchapter{IX}{Volume IX - Statistical Physics - Part 2, 1\textsuperscript{st}~ed}
+\LLchapter{X}{Volume X - Physical Kinetics, 1\textsuperscript{st}~ed}
+
+\end{document}

@@ -1,0 +1,11 @@
+# LaTeX build files (regenerated on every compile)
+*.aux
+*.log
+*.out
+*.dvi
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+# macOS
+.DS_Store
