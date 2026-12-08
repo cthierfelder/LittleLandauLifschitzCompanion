@@ -11,3 +11,5 @@
 *.fdb_latexmk
 # macOS
 .DS_Store
+*.docx
+*.docx
