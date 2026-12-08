@@ -644,10 +644,10 @@ t&=\int\frac{dr}{\sqrt{\frac{2}{m}[E+\alpha/r]-\frac{M^2}{m^2r^2}}}
 \item {\sc Small Calculation} p.39: {\color{blue}\it  It is easy to
 verify by direct calculation that the quantity ...}
 
-We show that the so called Laplace--Runge--Lenz vector is constant in time
+We show that the so called Laplace--Runge--Lenz $\mathbf{A}$ vector is constant in time
 (equation of motion $m\dot{\mathbf v} = -\alpha\,\mathbf r/r^3$, $\mathbf M = m\,\mathbf r\times\mathbf v$ conserved):
 \begin{align*}
-\frac{d}{dt}\left(\mathbf{v}\times\mathbf{M}-\alpha\frac{\mathbf{r}}{r}\right)
+\mathbf{A}&=\frac{d}{dt}\left(\mathbf{v}\times\mathbf{M}-\alpha\frac{\mathbf{r}}{r}\right)\\
 &=\dot{\mathbf{v}}\times\underbrace{\mathbf{M}}_{=m\mathbf{r}\times\mathbf{v}}-\alpha\frac{\dot{\mathbf{r}}\,r-\mathbf{r}\,\dot{r}}{r^2}\\
 &=m\dot{\mathbf{v}}\times(\mathbf{r}\times\mathbf{v})-\alpha\frac{\mathbf{v}}{r}+\alpha\frac{\mathbf{r}\,(\mathbf{v}\cdot\mathbf{r})}{r^3}\\
 &=\mathbf{r}\,(m\dot{\mathbf{v}}\cdot\mathbf{v})-\mathbf{v}\,(m\dot{\mathbf{v}}\cdot\mathbf{r})-\alpha\frac{\mathbf{v}}{r}+\alpha\frac{\mathbf{r}\,(\mathbf{v}\cdot\mathbf{r})}{r^3}\\
@@ -669,17 +669,22 @@ E&=\frac{m}{2}v_P^2-\frac{\alpha}{r_P}\\
 =2\left[E+\frac{\alpha}{a(1-e)}\right]
 =2\left[E+\frac{2|E|}{(1-e)}\right]
 \end{align*}
-So
+So we see
 \begin{align*}
-\mathbf{v}\times\mathbf{M}-\alpha\frac{\mathbf{r}}{r} 
+\mathbf{A}&=\mathbf{v}\times\mathbf{M}-\alpha\frac{\mathbf{r}}{r} \\
 &=m\mathbf{v}\times(\mathbf r\times\mathbf v)-\alpha\frac{\mathbf{r}}{r}\\
 &=m[\mathbf{r}(\mathbf{v}\cdot\mathbf{v})-\mathbf{v}(\mathbf{v}\cdot\mathbf{r})]-\alpha\frac{\mathbf{r}}{r}\\
 &\overset{\text{perihelion}}{=}m[\mathbf{r}_P\underbrace{(\mathbf{v}_P\cdot\mathbf{v}_P)}_{=v_P^2}-\mathbf{v}\underbrace{(\mathbf{v}_P\cdot\mathbf{r}_P)}_{=0}]-\alpha\frac{\mathbf{r}_P}{r_P}\\
 &=\left(mv_P^2r_P-\alpha\right)\mathbf{e}_P
  \overset{M=mv_Pr_P}{=}\left(\frac{M^2}{mr_P}-\alpha\right)\mathbf{e}_P
- \overset{(15.4)}{=}\left(\frac{\alpha p}{r_P}-\alpha\right)\mathbf{e}_P
- \overset{r_P=p/(1+e)}{=}\alpha e\,\mathbf{e}_P
+ \overset{(15.4)}{=}\left(\frac{\alpha p}{r_P}-\alpha\right)\mathbf{e}_P\\
+&\overset{r_P=p/(1+e)}{=}\alpha e\,\mathbf{e}_P\\
+&=\alpha\sqrt{1+\frac{2EM^2}{m\alpha^2}}\mathbf{e}_P.
 \end{align*}
+The seven conserved quantities $E$, $\mathbf M$ and $\mathbf A$ are not independent: they satisfy
+$\mathbf A\cdot\mathbf M=0$ and $A^2=\alpha^2+2EM^2/m$. Hence the Kepler problem has $7-2=5$ independent integrals of motion; the only new one supplied by $\mathbf A$ is the direction of the perihelion in the orbital plane.
+
+Five is also the maximum possible. A system with three degrees of freedom has a six-dimensional phase space, and at most five time-independent integrals can be independent, since a sixth would freeze the motion completely.
 
 \end{itemize}
 
@@ -690,7 +695,18 @@ So
 \section[Small-angle scattering]{Small-angle scattering}
 \section[Free oscillations in one dimension]{Free oscillations in one dimension}
 \begin{itemize}
-\item
+\item {\sc Short Explanation} p.58: {\color{blue}\it Stable equilibrium corresponds to a position of the system in which its potential energy $U(q)$ is a minimum.}
+
+The word corresponds is a bit vague 
+\begin{itemize}
+\item Minimum $\to$ stable equilibrium - correct
+\item Stable equilibrium $\to$ minimum - can fail for non-analytic $U$ (Painlevé–Wintner)
+$$U(x) = \begin{cases} e^{-1/x^2}\sin(1/x), & x \neq 0\\ 0, & x = 0 \end{cases}$$
+\end{itemize}
+The Taylor series at 0 is identically zero, and the "first non-vanishing term" doesn't exist. $U$ is $C^\infty$ but not analytic: it doesn't equal its Taylor series.
+The particle doesn't stay at 0. It can roll into one of the tiny negative wells nearby and oscillate there. But it can never escape the $\epsilon$-neighbourhood, and that is exactly what stability means. The barriers don't have to be local maxima: any points with $U>E$ work. 
+
+
 
 \item {\sc Short Explanation} p.58: {\color{blue}\it  The kinetic energy of a system with one degree of freedom is in general of the form $\dfrac{1}{2}a(q)q^2 = \frac{1}{2}a(q)x^2$. In the same approximation, it is sufficient to replace the function $a(q)$ by its value at $q = q_0$. Putting for brevity $a(q_0)=m$, we have the following expression for the Lagrangian ...}
 
@@ -704,12 +720,16 @@ a(q)&=a(q_0)+a'(q_0)\,\underbrace{(q-q_0)}_{=x}+\tfrac12 a''(q_0)\,(q-q_0)^2+\do
 
 \begin{itemize}
 \item For brevity $a(q_0)=m$ ($m$ is the mass only if $x$ is the Cartesian coordinates) - counterexample is the pendulum with coordinate $\varphi$ with equation of motion $ml\ddot\varphi+gl\sin\varphi=0$ so $m\to ml$. 
-\item Coordinates (and their origin) should me chosen such that $a(q_0)\neq0$ and finite. 
+\item Coordinates (and their origin) should be chosen such that $a(q_0)\neq0$. 
 \end{itemize}
 
 \item {\sc Short Explanation} p.58: {\color{blue}\it  For small deviations from the equilibrium position, it is sufficient to retain the first non-vanishing term in the expansion of the difference $U(q)- U(q_0)$ in powers of $q- q_0$. In general this is the second-order term: $U(q)- U(q_0)\simeq \dfrac{1}{2}k(q- q_0)^2$ ...}
 
 The first order term $\alpha(q-q_0)$ must vanish to ensure a local minimum.
+
+\item {\sc Trap} p.59: {\color{blue}\it The time dependence of the co-ordinate of an oscillating system is often conveniently represented as the real part of a complex expression: $x = \text{re}[A \exp(i\omega t)]$, where $A$ is a complex constant; putting $A = a \exp(i\alpha)$, ...}
+
+For quadratic quantities use $x^2=\text{re}(z)^2=\left[\frac{1}{2}(x+x^*)\right]^2\neq\text{re}(z^2)$
 
 \end{itemize}
 
