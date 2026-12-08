@@ -6,6 +6,7 @@
 *.synctex.gz
 *.toc
 *.fls
+*.doc
 *.fdb_latexmk
 # macOS
 .DS_Store
