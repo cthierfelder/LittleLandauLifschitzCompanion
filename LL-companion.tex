@@ -502,9 +502,9 @@ With a potential $U(r)=-1/r^4$ we end up with the following situation (Fig.~\ref
 \item If $E=E_\text{crit}$ there is a double root: depending on $r_0$ and the sign of $\dot{r}_0$ the particle will spiral towards or away from the unstable circular orbit at $r_\text{crit}$ 
 \end{enumerate}
 
-\item {\sc Small Extension} p.32: {\color{blue}\it They are those in which the potential energy of the particle varies as $1/r$ or as $r^2$.}
+\item {\sc Small Extension} p.32: {\color{blue}\it There are only two types of central field in which all finite motions take place in closed paths. They are those in which the potential energy of the particle varies as $1/r$ or as $r^2$.}
 
-The $1/r$ potential is the well known Kepler problem (or Coulomb scattering) but lets investigate the $r^2$ case.
+This insight is called Bertrand's theorem (1873). The $1/r$ potential is the well known Kepler problem (or Coulomb scattering) but lets investigate the case of $r^2$ (3d harmonic oscillator)
 \begin{align*}
 \phi
 &= \int \frac{M\,\mathrm{d}r/r^{2}}{\sqrt{\left\{2m\left[E - U(r)\right] - M^{2}/r^{2}\right\}}} + \text{constant}\\
@@ -640,7 +640,112 @@ t&=\int\frac{dr}{\sqrt{\frac{2}{m}[E+\alpha/r]-\frac{M^2}{m^2r^2}}}
 
 \item {\sc Integral} p.38: {\color{blue}\it  Entirely similar calculations for the hyperbolic orbits give ...}
 \newline{\color{green}\bf ToDo}
+
+\item {\sc Small Calculation} p.39: {\color{blue}\it  It is easy to
+verify by direct calculation that the quantity ...}
+
+We show that the so called Laplace--Runge--Lenz vector is constant in time
+(equation of motion $m\dot{\mathbf v} = -\alpha\,\mathbf r/r^3$, $\mathbf M = m\,\mathbf r\times\mathbf v$ conserved):
+\begin{align*}
+\frac{d}{dt}\left(\mathbf{v}\times\mathbf{M}-\alpha\frac{\mathbf{r}}{r}\right)
+&=\dot{\mathbf{v}}\times\underbrace{\mathbf{M}}_{=m\mathbf{r}\times\mathbf{v}}-\alpha\frac{\dot{\mathbf{r}}\,r-\mathbf{r}\,\dot{r}}{r^2}\\
+&=m\dot{\mathbf{v}}\times(\mathbf{r}\times\mathbf{v})-\alpha\frac{\mathbf{v}}{r}+\alpha\frac{\mathbf{r}\,(\mathbf{v}\cdot\mathbf{r})}{r^3}\\
+&=\mathbf{r}\,(m\dot{\mathbf{v}}\cdot\mathbf{v})-\mathbf{v}\,(m\dot{\mathbf{v}}\cdot\mathbf{r})-\alpha\frac{\mathbf{v}}{r}+\alpha\frac{\mathbf{r}\,(\mathbf{v}\cdot\mathbf{r})}{r^3}\\
+&=-\frac{\alpha}{r^3}\,\mathbf{r}\,(\mathbf{r}\cdot\mathbf{v})+\frac{\alpha}{r^3}\,\mathbf{v}\,r^2-\alpha\frac{\mathbf{v}}{r}+\alpha\frac{\mathbf{r}\,(\mathbf{v}\cdot\mathbf{r})}{r^3}\\
+&=0.
+\end{align*}
+In the case of the 3d harmonic oscillator with $U(r)=\alpha r^2$ the equivalent to the Laplace--Runge--Lenz vector is the Jauch-Hill-Fradkin-Tensor.
+
+\item {\sc Small Calculation} p.39: {\color{blue}\it  This is most simply
+seen by considering its value at perihelion. ...}
+
+With the perihelion values
+\begin{align*}
+\mathbf{r}_P\cdot\mathbf{v}_P&=0,\\ 
+r_P&\overset{(15.7)}{=}a(1-e)=\frac{\alpha}{2|E|}(1-e),\\
+E&=\frac{m}{2}v_P^2-\frac{\alpha}{r_P}\\
+&\to mv_P^2
+=2\left[E+\frac{\alpha}{r_P}\right]
+=2\left[E+\frac{\alpha}{a(1-e)}\right]
+=2\left[E+\frac{2|E|}{(1-e)}\right]
+\end{align*}
+So
+\begin{align*}
+\mathbf{v}\times\mathbf{M}-\alpha\frac{\mathbf{r}}{r} 
+&=m\mathbf{v}\times(\mathbf r\times\mathbf v)-\alpha\frac{\mathbf{r}}{r}\\
+&=m[\mathbf{r}(\mathbf{v}\cdot\mathbf{v})-\mathbf{v}(\mathbf{v}\cdot\mathbf{r})]-\alpha\frac{\mathbf{r}}{r}\\
+&\overset{\text{perihelion}}{=}m[\mathbf{r}_P\underbrace{(\mathbf{v}_P\cdot\mathbf{v}_P)}_{=v_P^2}-\mathbf{v}\underbrace{(\mathbf{v}_P\cdot\mathbf{r}_P)}_{=0}]-\alpha\frac{\mathbf{r}_P}{r_P}\\
+&=\left(mv_P^2r_P-\alpha\right)\mathbf{e}_P
+ \overset{M=mv_Pr_P}{=}\left(\frac{M^2}{mr_P}-\alpha\right)\mathbf{e}_P
+ \overset{(15.4)}{=}\left(\frac{\alpha p}{r_P}-\alpha\right)\mathbf{e}_P
+ \overset{r_P=p/(1+e)}{=}\alpha e\,\mathbf{e}_P
+\end{align*}
+
 \end{itemize}
+
+\section[Disintegration of particles]{Disintegration of particles}
+\section[Elastic collisions]{Elastic collisions}
+\section[Scattering]{Scattering}
+\section[Rutherford's formula]{Rutherford's formula}
+\section[Small-angle scattering]{Small-angle scattering}
+\section[Free oscillations in one dimension]{Free oscillations in one dimension}
+\begin{itemize}
+\item
+
+\item {\sc Short Explanation} p.58: {\color{blue}\it  The kinetic energy of a system with one degree of freedom is in general of the form $\dfrac{1}{2}a(q)q^2 = \frac{1}{2}a(q)x^2$. In the same approximation, it is sufficient to replace the function $a(q)$ by its value at $q = q_0$. Putting for brevity $a(q_0)=m$, we have the following expression for the Lagrangian ...}
+
+Here the approximation
+\begin{align*}
+a(q)&=a(q_0)+a'(q_0)\,\underbrace{(q-q_0)}_{=x}+\tfrac12 a''(q_0)\,(q-q_0)^2+\dots\\
+\to T&=\tfrac12 a(q)\,\dot q^2\\
+&\overset{\dot q=\dot x}{=}\tfrac12\left(a(q_0)+a'(q_0)\,x+\tfrac12 a''(q_0)\,x^2+\dots\right)\dot x^2\\
+&\approx\tfrac12 a(q_0)\,\dot x^2 \qquad (x,\ \dot x\ \text{both small: dropped terms are}\ O(x\dot x^2))
+\end{align*}
+
+\begin{itemize}
+\item For brevity $a(q_0)=m$ ($m$ is the mass only if $x$ is the Cartesian coordinates) - counterexample is the pendulum with coordinate $\varphi$ with equation of motion $ml\ddot\varphi+gl\sin\varphi=0$ so $m\to ml$. 
+\item Coordinates (and their origin) should me chosen such that $a(q_0)\neq0$ and finite. 
+\end{itemize}
+
+\item {\sc Short Explanation} p.58: {\color{blue}\it  For small deviations from the equilibrium position, it is sufficient to retain the first non-vanishing term in the expansion of the difference $U(q)- U(q_0)$ in powers of $q- q_0$. In general this is the second-order term: $U(q)- U(q_0)\simeq \dfrac{1}{2}k(q- q_0)^2$ ...}
+
+The first order term $\alpha(q-q_0)$ must vanish to ensure a local minimum.
+
+\end{itemize}
+
+
+\section[Forced oscillations]{Forced oscillations}
+\section[Oscillations of systems with more than one degree of freedom]{Oscillations of systems with more than one degree of freedom}
+\section[Vibrations of molecules]{Vibrations of molecules}
+\section[Damped oscillations]{Damped oscillations}
+\section[Forced oscillations under friction]{Forced oscillations under friction}
+\section[Parametric resonance]{Parametric resonance}
+\section[Anharmonic oscillations]{Anharmonic oscillations}
+\section[Resonance in non-linear oscillations]{Resonance in non-linear oscillations}
+\section[Motion in a rapidly oscillating field]{Motion in a rapidly oscillating field}
+\section[Angular velocity]{Angular velocity}
+\section[The inertia tensor]{The inertia tensor}
+\section[Angular momentum of a rigid body]{Angular momentum of a rigid body}
+\section[The equations of motion of a rigid body]{The equations of motion of a rigid body}
+\section[Eulerian angles]{Eulerian angles}
+\section[Euler's equations]{Euler's equations}
+\section[The asymmetrical top]{The asymmetrical top}
+\section[Rigid bodies in contact]{Rigid bodies in contact}
+\section[Motion in a non-inertial frame of reference]{Motion in a non-inertial frame of reference}
+\section[Hamilton's equations]{Hamilton's equations}
+\section[The Routhian]{The Routhian}
+\section[Poisson brackets]{Poisson brackets}
+\section[The action as a function of the co-ordinates]{The action as a function of the co-ordinates}
+\newpage
+\section[Maupertuis' principle]{Maupertuis' principle}
+\section[Canonical transformations]{Canonical transformations}
+\section[Liouville's theorem]{Liouville's theorem}
+\section[The Hamilton-Jacobi equation]{The Hamilton-Jacobi equation}
+\section[Separation·of the variables]{Separation·of the variables}
+\section[Adiabatic invariants]{Adiabatic invariants}
+\section[Canonical variables]{Canonical variables}
+\section[Accuracy of conservation of the adiabatic invariant]{Accuracy of conservation of the adiabatic invariant}
+\section[Conditionally periodic motion]{Conditionally periodic motion}
 
 
 \section[Problems]{Problem}
@@ -689,10 +794,49 @@ then
 \item {\sc Problem 15-1} 
 \item {\sc Problem 15-2} 
 \item {\sc Problem 15-3} 
+
+
+
+\item {\sc Problem 21-1}
+With (21.8)
+\begin{align*}
+x(t)&=a\cos(\omega t +\alpha)\quad\to x_0=a\cos(\alpha)\\
+\dot{x}(t)&=a\cos(\omega t +\alpha)\quad\to v_0=-a\omega\sin(\alpha)
+\end{align*}
+then
+\begin{align*}
+x_0^2+\frac{v_0^2}{\omega^2}=a^2[\cos^2(\alpha)+\sin^2(\alpha)]\quad\to a=\sqrt{x_0^2+\frac{v_0^2}{\omega^2}}
+\end{align*}
+and
+\begin{align*}
+\tan(\alpha)=\frac{-v_0/a\omega}{x_0/a}=-\frac{v_0}{x_0\omega}
+\end{align*}
+\item {\sc Problem 21-2}
+
+
+
+\item {\sc Problem 21-3} Assuming spring has length zero: 
+\begin{align*}
+L&=\frac{m}{2}\dot{x}^2-\frac{1}{2}k(x^2+l^2)
+=\frac{m}{2}\dot{x}^2-\frac{1}{2}\frac{F}{l}(x^2+l^2)\\
+&\to \omega=\sqrt{F/ml}
+\end{align*}
+
+\item {\sc Problem 21-4}
+\item {\sc Problem 21-5}
 \end{itemize}
 
 
 \LLchapter{II}{Volume II - The classical theory of fields, 4\textsuperscript{th}~ed}
+\section[]{}
+\section[]{}
+\section[]{}
+\section[]{}
+\section[]{}
+\section[]{}
+
+
+
 \LLchapter{III}{Volume III - Quantum Mechanics (Non-relativistic Theory), 3\textsuperscript{rd}~ed}
 \LLchapter{IV}{Volume IV - Quantum Electrodynamics, 2\textsuperscript{nd}~ed}
 \LLchapter{V}{Volume V - Statistical Physics - Part 1, 2\textsuperscript{nd}~ed}
