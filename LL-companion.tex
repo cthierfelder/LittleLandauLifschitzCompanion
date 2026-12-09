@@ -745,7 +745,7 @@ U_e(x,t)=U_e(0,t)+\underbrace{\left.\frac{\partial U_e}{\partial x}\right|_{x=0}
 
 \item {\sc Extension} p.62: {\color{blue}\it adding the solution of the homogeneous equation, we obtain the general integral in the form ...}
 
-Solving the ODE via Fourier transformation. First the homogeneous case
+Alternatively we could solve the ODE via Fourier transformation. First the homogeneous case
 \begin{align*}
 \frac{1}{\sqrt{2\pi}}\int [\ddot{x}(t)&+\omega^2x(t)]e^{-i\omega't}dt=0\\
 &\to(-\omega'^2+\omega^2)\hat{x}(\omega')=0\\
@@ -755,20 +755,49 @@ Solving the ODE via Fourier transformation. First the homogeneous case
 \end{align*}
 Now the inhomogeneous case
 \begin{align*}
-\frac{1}{\sqrt{2\pi}}\int [\ddot{x}(t)&+\omega^2x(t)-\frac{f}{m}e^{-i(\gamma t+\beta)}]e^{-i\omega't}dt=0\\
-&\to(-\omega'^2+\omega^2)\hat{x}(\omega')-\frac{f}{m}e^{-i\beta}\sqrt{2\pi}\delta(\gamma+\omega')=0\\
-&\to\hat{x}(\omega')=\sqrt{2\pi}\frac{f}{m}e^{-i\beta}\frac{\delta(\gamma+\omega')}{\omega^2-\omega'^2}
+\frac{1}{\sqrt{2\pi}}\int [\ddot{x}(t)&+\omega^2x(t)-\frac{f}{m}e^{i(\gamma t+\beta)}]e^{-i\omega't}dt=0\\
+&\to(-\omega'^2+\omega^2)\hat{x}(\omega')-\frac{f}{m}e^{i\beta}\sqrt{2\pi}\delta(\omega'-\gamma)=0\\
+&\to\hat{x}(\omega')=\sqrt{2\pi}\frac{f}{m}e^{i\beta}\frac{\delta(\omega'-\gamma)}{\omega^2-\omega'^2}
 \end{align*}
 After adding homogeneous and inhomogeneous solutions in frequency space the back transformation yields 
 \begin{align*}
 \to\hat{x}(\omega')
-&=\sqrt{2\pi}\,\frac{f}{m}\,\frac{e^{-i\beta}}{\omega^2-\gamma^2}\,\delta(\omega'+\gamma)
+&=\sqrt{2\pi}\,\frac{f}{m}\,\frac{e^{i\beta}}{\omega^2-\gamma^2}\,\delta(\omega'-\gamma)
 +c_+\delta(\omega'-\omega)+c_-\delta(\omega'+\omega)\\
 \to x(t)
 &=\frac{1}{\sqrt{2\pi}}\int\hat{x}(\omega')\,e^{i\omega't}\,d\omega'\\
-&=\frac{f}{m(\omega^2-\gamma^2)}\,e^{-i(\gamma t+\beta)}+\frac{1}{\sqrt{2\pi}}\left(c_+e^{i\omega t}+c_-e^{-i\omega t}\right)
+&=\frac{f}{m(\omega^2-\gamma^2)}\,e^{i(\gamma t+\beta)}+\frac{1}{\sqrt{2\pi}}\left(c_+e^{i\omega t}+c_-e^{-i\omega t}\right)
 \end{align*}
+taking the real part of $x(t)$ we recover (22.4).
 
+\item {\sc Clarification} p.62: {\color{blue}\it The solution (22.4) is not valid when resonance occurs, i.e. when the frequency $\gamma$ of the external force is equal to the intrinsic frequency $\omega$ of the system. To find the general solution of the equation of motion in this case,
+we rewrite (22.4) as ...}
+
+As $\gamma\to\omega$ the amplitude $C=f/m(\omega^2-\gamma^2)$ of the forced term diverges. To remove the singularity we add and subtract a free oscillation and combine the two terms of frequency $\omega$, using $\cos(x+y)=\cos x\cos y-\sin x\sin y$:
+\begin{align*}
+x(t)&=a\cos(\omega t+\alpha)+\underbrace{\frac{f}{m(\omega^2-\gamma^2)}}_{=C}\cos(\gamma t+\beta)\\
+&=a\cos(\omega t+\alpha)+\underbrace{C\cos(\omega t+\beta)-C\cos(\omega t+\beta)}_{=0}+C\cos(\gamma t+\beta)\\
+&=\underbrace{\left(a\cos\alpha+C\cos\beta\right)}_{=a'\cos\alpha'}\cos\omega t
+ -\underbrace{\left(a\sin\alpha+C\sin\beta\right)}_{=a'\sin\alpha'}\sin\omega t
+ +C\left[\cos(\gamma t+\beta)-\cos(\omega t+\beta)\right]\\
+&=a'\cos(\omega t+\alpha')+\frac{f}{m(\omega^2-\gamma^2)}\left[\cos(\gamma t+\beta)-\cos(\omega t+\beta)\right]
+\end{align*}
+with $a'^2=a^2+C^2+2aC\cos(\alpha-\beta)$ and
+$\tan\alpha'=\dfrac{a\sin\alpha+C\sin\beta}{a\cos\alpha+C\cos\beta}$.
+Note that both $a$ and $\alpha$ are redefined, not only $a$.
+
+The new constants are finite: for given initial conditions $x(0)=x_0$, $\dot x(0)=v_0$ the second term vanishes at $t=0$, and
+\begin{align*}
+a'\cos\alpha'=x_0,\qquad
+a'\sin\alpha'=-\frac{1}{\omega}\left(v_0-\frac{f\sin\beta}{m(\omega+\gamma)}\right),
+\end{align*}
+both regular as $\gamma\to\omega$. The divergence has moved from the constants (the old $a$ and $\alpha$ diverge) into a term of the form $0/0$, which L'H\^opital's rule resolves:
+\begin{align*}
+\lim_{\gamma\to\omega}\frac{\cos(\gamma t+\beta)-\cos(\omega t+\beta)}{\omega^2-\gamma^2}
+\overset{\text{L'H\^opital}}{=}\frac{-t\sin(\gamma t+\beta)}{-2\gamma}\bigg|_{\gamma=\omega}
+=\frac{t\sin(\omega t+\beta)}{2\omega},
+\end{align*}
+which gives (22.5), $x=a'\cos(\omega t+\alpha')+(f/2m\omega)\,t\sin(\omega t+\beta)$. One can check directly that the last term solves $\ddot x+\omega^2x=(f/m)\cos(\omega t+\beta)$.
 
 \end{itemize}
 
