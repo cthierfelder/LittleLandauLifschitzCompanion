@@ -1,4 +1,4 @@
-# The Little Landau–Lifshitz Companion
+# My Little Landau–Lifshitz Companion
 
 > ***"There is Landau–Lifshitz; everything else is copied without understanding."***
 
