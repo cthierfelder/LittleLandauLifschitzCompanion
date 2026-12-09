@@ -726,7 +726,7 @@ The first order term $\alpha(q-q_0)$ must vanish to ensure a local minimum.
 
 \item {\sc Trap} p.59: {\color{blue}\it The time dependence of the co-ordinate of an oscillating system is often conveniently represented as the real part of a complex expression: $x = \text{re}[A \exp(i\omega t)]$, where $A$ is a complex constant; putting $A = a \exp(i\alpha)$, ...}
 
-For quadratic quantities use $x^2=\text{re}(z)^2=\left[\frac{1}{2}(x+x^*)\right]^2\neq\text{re}(z^2)$
+For quadratic quantities use $x^2=\text{re}(x)^2=\left[\frac{1}{2}(x+x^*)\right]^2\neq\text{re}(x^2)$
 
 \end{itemize}
 
@@ -798,6 +798,29 @@ both regular as $\gamma\to\omega$. The divergence has moved from the constants (
 =\frac{t\sin(\omega t+\beta)}{2\omega},
 \end{align*}
 which gives (22.5), $x=a'\cos(\omega t+\alpha')+(f/2m\omega)\,t\sin(\omega t+\beta)$. One can check directly that the last term solves $\ddot x+\omega^2x=(f/m)\cos(\omega t+\beta)$.
+
+\item {\sc Gap} p.62: {\color{blue}\it Let us also ascertain the nature of small oscillations near resonance, when $\gamma = \omega + \epsilon$ with $\epsilon$ a small quantity. We put the general solution in the complex form ...}
+
+Let us fill in the calculation. With $x=\operatorname{Re}[\dots]$ understood,
+\begin{align*}
+x &= A\,e^{i\omega t} + B\,e^{i(\omega+\epsilon)t}
+   = \left(A + B\,e^{i\epsilon t}\right)e^{i\omega t},\\
+A &= a\,e^{i\alpha}\quad(\text{free oscillation}),\\
+B &= b\,e^{i\beta} = \frac{f\,e^{i\beta}}{m(\omega^2-\gamma^2)}
+   \approx -\frac{f\,e^{i\beta}}{2m\omega\epsilon}
+   \quad(b>0;\ \text{the sign is absorbed into }\beta).
+\end{align*}
+The bracket varies slowly ($\epsilon\ll\omega$), so we write it as $A+B\,e^{i\epsilon t}=C\,e^{i\varphi}$ with real amplitude $C$ and slowly varying phase $\varphi$:
+\begin{align*}
+A + B\,e^{i\epsilon t}&=a\,e^{i\alpha}+b\,e^{i(\beta+\epsilon t)}
+  =e^{i\alpha}\left(a+b\,e^{i(\beta-\alpha+\epsilon t)}\right)\\
+C^2&=\left|a+b\,e^{i(\beta-\alpha+\epsilon t)}\right|^2\qquad(|e^{i\alpha}|=1)\\
+&=\left(a+b\,e^{i(\beta-\alpha+\epsilon t)}\right)\left(a+b\,e^{-i(\beta-\alpha+\epsilon t)}\right)\\
+&=a^2+b^2+2ab\cos(\beta-\alpha+\epsilon t).
+\end{align*}
+Hence $|a-b|\le C\le a+b$: the amplitude oscillates with the beat frequency $\epsilon=\gamma-\omega$, and vanishes at its minima if $a=b$.
+
+
 
 \end{itemize}
 
