@@ -27,8 +27,9 @@
 \usepackage{mathtools}
 \usepackage{amsthm}
 \usepackage{amsmath}
-\usepackage{tikz}
 \usepackage{caption}
+\usepackage{cancel}
+\usepackage{tikz}
 \usetikzlibrary{angles,quotes,arrows.meta}
 
 
@@ -820,11 +821,66 @@ C^2&=\left|a+b\,e^{i(\beta-\alpha+\epsilon t)}\right|^2\qquad(|e^{i\alpha}|=1)\\
 \end{align*}
 Hence $|a-b|\le C\le a+b$: the amplitude oscillates with the beat frequency $\epsilon=\gamma-\omega$, and vanishes at its minima if $a=b$.
 
+\item {\sc Gap} p.63: {\color{blue}\it The equation of motion (22.2) can be integrated in a general form for an
+arbitrary external force $F(t)$. This is easily done by rewriting the equation ...}
 
+We solve the first-order inhomogeneous ODE
+\begin{equation*}
+  \frac{d\xi}{dt} - i\omega\xi = \frac{F(t)}{m}
+\end{equation*}
+by the standard procedure. The homogeneous solution is
+\begin{equation*}
+  \xi_\text{hom} = A\,e^{i\omega t},
+\end{equation*}
+and the full solution follows by varying the constant, $\xi = A(t)\,e^{i\omega t}$:
+\begin{align*}
+  \dot{A}\,e^{i\omega t} + \cancel{i\omega A\,e^{i\omega t}} - \cancel{i\omega A\,e^{i\omega t}}
+    &= \frac{F(t)}{m} \\
+  \Rightarrow\quad A(t) &= \int_0^t \frac{F(t')}{m}\,e^{-i\omega t'}\,dt' + \xi_0 \\
+  \Rightarrow\quad \xi(t) &= e^{i\omega t}\left[\int_0^t \frac{F(t')}{m}\,e^{-i\omega t'}\,dt' + \xi_0\right],
+\end{align*}
+where $\xi_0 = \xi(0)$.
+
+\item {\sc Gap} p.63: {\color{blue}\it The energy of the system is ...}
+Writing it the other way around makes it maybe a bit more clear 
+\begin{align*}
+\frac{1}{2}m|\xi|^2
+=\frac{1}{2}m\xi\,\xi^*
+=\frac{1}{2}m(\dot{x}+i\omega x)(\dot{x}-i\omega x)
+=\frac{1}{2}m\dot{x}^2+\omega^2 x)
+\equiv E
+\end{align*}
+$E(\infty)$ is the total energy the system has after the force has finished acting, given that it started at rest $(E(-\infty) = 0)$ meaning
+\begin{align*}
+E(\infty) = \frac{1}{2m}\left|\int_{-\infty}^{\infty}F(t)\,e^{-i\omega t}dt\right|^2 .
+\end{align*}
+At finite times the same reasoning gives the energy so far, with the upper limit $t$:
+\begin{align*}
+E(t) = \tfrac12 m|\xi(t)|^2 = \frac{1}{2m}\left|\int_{-\infty}^{t}F(t')\,e^{-i\omega t'}dt'\right|^2.
+\end{align*}
+$E(t)$ is not monotonic while the force acts. The force can also take energy back out, depending on its phase relative to the oscillation.
 
 \end{itemize}
 
 \section[Oscillations of systems with more than one degree of freedom]{Oscillations of systems with more than one degree of freedom}
+
+\begin{itemize}
+\item {\sc Gap} p.66: {\color{blue}\it ... we obtain the potential energy as a positive definite quadratic form ...}
+
+$U$ is a function of all $s$ generalised coordinates $U = U(q_1, q_2, \dots, q_s)$. Expanding around the minimum $q_0 = (q_{10},\dots, q_{s0})$
+\begin{align*}
+U(q_0+x)-U(q_0)
+&=\sum_{i=1}^{s}\underbrace{\left.\frac{\partial U}{\partial q_i}\right|_{0}}_{=0}x_i
+ +\frac12\sum_{i,k=1}^{s}\underbrace{\left.\frac{\partial^2U}{\partial q_i\,\partial q_k}\right|_{0}}_{=k_{ik}}x_ix_k+\dots\\
+&\simeq\frac12\sum_{i,k=1}^{s}k_{ik}\,x_ix_k
+\end{align*}
+
+
+
+\end{itemize}
+
+
+
 \section[Vibrations of molecules]{Vibrations of molecules}
 \section[Damped oscillations]{Damped oscillations}
 \section[Forced oscillations under friction]{Forced oscillations under friction}
