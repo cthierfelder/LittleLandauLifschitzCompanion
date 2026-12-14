@@ -875,6 +875,25 @@ U(q_0+x)-U(q_0)
 &\simeq\frac12\sum_{i,k=1}^{s}k_{ik}\,x_ix_k
 \end{align*}
 
+\item {\sc Gap} p.67: {\color{blue}\it The general solution is the sum of s particular solutions. Taking the real part, we write ...}
+
+Let us write (23.6) as
+\begin{align*}
+\underbrace{\left(K-\omega_\alpha^2 M\right)}_{=\,\Omega}A=0
+\end{align*}
+with $s\times s$ matrices $\Omega$, $K$, $M$ and the amplitude vector $A$. Denote by
+\begin{align*}
+C_{jk}=(-1)^{j+k}\det\Omega^{(jk)}
+\end{align*}
+the cofactors of $\Omega$, where $\Omega^{(jk)}$ is $\Omega$ with row $j$ and column $k$ deleted. The Laplace expansion along row $j$, and the same expansion with the cofactors of a different row $j\neq i$ (the determinant of a matrix with two equal rows), give together
+\begin{align*}
+\sum_k\Omega_{ik}\,C_{jk}=\delta_{ij}\det\Omega\overset{(23.7)}{=}0\qquad\text{for all } i .
+\end{align*}
+Hence for any fixed row $j$ the cofactors $A_k=C_{jk}$ solve $\Omega A=0$; these are the minors $\Delta_{k\alpha}$ (the row $j$ is suppressed, $\alpha$ labels the root $\omega_\alpha$).
+$\Delta_{k\alpha}$ is $C_jk$ evaluated at the root $\omega = \omega_\alpha$, with the row $j$ fixed and left out of the notation
+\begin{align*}
+\Delta_{k\alpha} = C_{jk}\big|_{\omega=\omega_\alpha} = (-1)^{j+k}\det\Omega^{(jk)}\big|_{\omega=\omega_\alpha}.
+\end{align*}
 
 
 \end{itemize}
