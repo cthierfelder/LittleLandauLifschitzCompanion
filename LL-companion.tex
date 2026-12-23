@@ -654,8 +654,7 @@ We show that the so called Laplace--Runge--Lenz $\mathbf{A}$ vector is constant 
 \end{align*}
 In the case of the 3d harmonic oscillator with $U(r)=\alpha r^2$ the equivalent to the Laplace--Runge--Lenz vector is the Jauch-Hill-Fradkin-Tensor.
 
-\item {\sc Small Calculation} p.39: {\color{blue}\it  This is most simply
-seen by considering its value at perihelion. ...}
+\item {\sc Small Calculation} p.39: {\color{blue}\it  This is most simply seen by considering its value at perihelion. ...}
 
 With the perihelion values
 \begin{align*}
@@ -687,6 +686,112 @@ Five is also the maximum possible. A system with three degrees of freedom has a 
 \end{itemize}
 
 \section[Disintegration of particles]{Disintegration of particles}
+
+\begin{itemize}
+\item {\sc Small Calculation} p.42: {\color{blue}\it The relation between the angles $\theta$ and $\theta_0$ in the L and C systems is evidently (Fig. 14) ... }
+
+We start by squaring (16.5) and sort terms by powers of $\cos\theta_0$
+\begin{align*}
+\tan^2\theta=\frac{v_0^2(1-\cos^2\theta_0)}{v_0^2\cos^2\theta_0+2Vv_0\cos\theta_0+V^2}\\
+\cos^2\theta_0+2\frac{V}{v_0}\cos\theta_0\underbrace{\frac{\tan^2\theta}{1+\tan^2\theta}}_{=\sin^2\theta}+\frac{V^2}{v_0^2}\underbrace{\frac{\tan^2\theta}{1+\tan^2\theta}}_{=\sin^2\theta}-\underbrace{\frac{1}{1+\tan^2\theta}}_{=\cos^2\theta}=0
+\end{align*}
+now we can solve the quadratic equation
+\begin{align*}
+\to\quad\cos\theta_0
+&=-\frac{V}{v_0}\sin^2\theta\pm\sqrt{\frac{V^2}{v_0^2}\sin^4\theta-\frac{V^2}{v_0^2}\sin^2\theta+\cos^2\theta}\\
+&=-\frac{V}{v_0}\sin^2\theta\pm\sqrt{\frac{V^2}{v_0^2}(1-2\cos^2\theta+\cos^4\theta)-\frac{V^2}{v_0^2}\sin^2\theta+\cos^2\theta}\\
+&=-\frac{V}{v_0}\sin^2\theta\pm\cos\theta\sqrt{\frac{V^2}{v_0^2}(-1+\cos^2\theta)+1}\\
+&=-\frac{V}{v_0}\sin^2\theta\pm\cos\theta\sqrt{1-\frac{V^2}{v_0^2}\sin^2\theta)}.
+\end{align*}
+
+\item {\sc Clarification} p.43: {\color{blue}\it The distribution with respect to the angle $\theta_0$ is obtained by putting ... }
+
+See figure \ref{fig16_7}
+\begin{align*}
+\frac{do_0}{4\pi}
+=\frac{2\pi\sin\theta_0\,d\theta_0}{4\pi}
+=\frac{1}{2}\sin\theta_0\,d\theta_0
+\end{align*}
+
+\begin{figure}[!h]
+\centering
+\resizebox{6cm}{!}{%   <-- overall width; everything scales with it
+\begin{tikzpicture}[>=Stealth, line cap=round, line join=round,
+  declare function={
+    % point on the sphere: polar angle #1 from the axis, azimuth #2
+    px(\th,\ph) = \R*(cos(\th)*cos(\tilt) - sin(\th)*sin(\tilt)*cos(\ph));
+    py(\th,\ph) = \R*sin(\th)*sin(\ph);
+    % azimuth at which the ring passes behind the sphere
+    pm(\th)     = acos(-tan(\tilt)/tan(\th));
+    % angle of a radius as it appears on the page
+    pa(\th)     = atan2(sin(\th), cos(\th)*cos(\tilt));
+  }]
+  % ---- parameters ----
+  \def\R{3}        % sphere radius
+  \def\thO{45}     % theta_0
+  \def\dth{7}      % d theta_0
+  \def\tilt{15}    % viewing tilt (how open the ring looks)
+  \pgfmathsetmacro{\thB}{\thO+\dth}
+  \pgfmathsetmacro{\mA}{pm(\thO)}
+  \pgfmathsetmacro{\mB}{pm(\thB)}
+  \pgfmathsetmacro{\aA}{pa(\thO)}
+  \pgfmathsetmacro{\aB}{pa(\thB)}
+
+  % sphere
+  \shade[ball color=gray!25, opacity=0.35] (0,0) circle (\R);
+
+  % ring, hidden part
+  \fill[blue!12]
+    plot[domain=\mA:360-\mA, samples=60, variable=\t] ({px(\thO,\t)},{py(\thO,\t)}) --
+    plot[domain=360-\mB:\mB, samples=60, variable=\t] ({px(\thB,\t)},{py(\thB,\t)}) -- cycle;
+  \draw[blue!50, dashed]
+    plot[domain=\mA:360-\mA, samples=60, variable=\t] ({px(\thO,\t)},{py(\thO,\t)})
+    plot[domain=\mB:360-\mB, samples=60, variable=\t] ({px(\thB,\t)},{py(\thB,\t)});
+
+  % great circle in the x-y plane, far half (on top of the hidden ring, behind the visible one)
+  \draw[thick, dotted, black!45]
+    (\R,0) arc[start angle=0, end angle=180, x radius=\R, y radius={\R*sin(\tilt)}];
+
+  % ring, visible part
+  \fill[blue!45, opacity=0.8]
+    plot[domain=-\mA:\mA, samples=80, variable=\t] ({px(\thO,\t)},{py(\thO,\t)}) --
+    plot[domain=\mB:-\mB, samples=80, variable=\t] ({px(\thB,\t)},{py(\thB,\t)}) -- cycle;
+  \draw[blue!70!black, thick]
+    plot[domain=-\mA:\mA, samples=80, variable=\t] ({px(\thO,\t)},{py(\thO,\t)})
+    plot[domain=-\mB:\mB, samples=80, variable=\t] ({px(\thB,\t)},{py(\thB,\t)});
+
+  % great circle in the x-y plane, near half (on top of both parts of the ring)
+  \draw[thick, dotted]
+    (-\R,0) arc[start angle=180, end angle=360, x radius=\R, y radius={\R*sin(\tilt)}];
+
+  \draw[thick] (0,0) circle (\R);
+
+  % horizontal axis
+  \draw[dash dot, ->] (-1.35*\R,0) -- (1.4*\R,0);
+
+  % radii to the two edges of the ring, extended outside for the label
+  \draw (0,0) -- (\aA:1.22*\R);
+  \draw (0,0) -- (\aB:1.22*\R);
+  \fill (0,0) circle (1.5pt);
+
+  % angles
+  \draw[->] (0.2*\R,0) arc (0:\aA:0.2*\R);
+  \node at (\aA/2:0.29*\R) {$\theta_0$};
+  \draw (\aA:1.15*\R) arc (\aA:\aB:1.15*\R);
+  \node at ({(\aA+\aB)/2}:1.32*\R) {$d\theta_0$};
+\end{tikzpicture}%
+}
+\caption{All directions between $\theta_0$ and $\theta_0+d\theta_0$, form a ring of surface $\mathbf{V}$ $do_0=2\pi\sin\theta_0\cdot d\theta_0$}
+\label{fig16_7}
+\end{figure}
+
+
+\end{itemize}
+
+
+
+
+
 \section[Elastic collisions]{Elastic collisions}
 \section[Scattering]{Scattering}
 \section[Rutherford's formula]{Rutherford's formula}
@@ -887,14 +992,17 @@ C_{jk}=(-1)^{j+k}\det\Omega^{(jk)}
 \end{align*}
 the cofactors of $\Omega$, where $\Omega^{(jk)}$ is $\Omega$ with row $j$ and column $k$ deleted. The Laplace expansion along row $j$, and the same expansion with the cofactors of a different row $j\neq i$ (the determinant of a matrix with two equal rows), give together
 \begin{align*}
-\sum_k\Omega_{ik}\,C_{jk}=\delta_{ij}\det\Omega\overset{(23.7)}{=}0\qquad\text{for all } i .
+(\Omega A)_i=\sum_k\Omega_{ik}A_k=\sum_k\Omega_{ik}\,C_{jk}=\delta_{ij}\det\Omega\overset{(23.7)}{=}0\qquad\text{for all } i
 \end{align*}
-Hence for any fixed row $j$ the cofactors $A_k=C_{jk}$ solve $\Omega A=0$; these are the minors $\Delta_{k\alpha}$ (the row $j$ is suppressed, $\alpha$ labels the root $\omega_\alpha$).
-$\Delta_{k\alpha}$ is $C_jk$ evaluated at the root $\omega = \omega_\alpha$, with the row $j$ fixed and left out of the notation
+Hence for any fixed row $j$ the cofactors $A_k=C_{jk}=\left(C_{j1}, C_{j2}, \dots, C_{js}\right)^{\mathsf T}$ solve $\Omega A=0$; these are the minors $\Delta_{k\alpha}$ (the row $j$ is suppressed, $\alpha$ labels the root $\omega_\alpha$).
+$\Delta_{k\alpha}$ is $C_{jk}$ evaluated at the root $\omega = \omega_\alpha$, with the row $j$ fixed and left out of the notation
 \begin{align*}
 \Delta_{k\alpha} = C_{jk}\big|_{\omega=\omega_\alpha} = (-1)^{j+k}\det\Omega^{(jk)}\big|_{\omega=\omega_\alpha}.
 \end{align*}
 
+\begin{align*}
+x_k=\sum_\alpha \Delta_{k\alpha}C_\alpha e^{i\omega_\alpha t}
+\end{align*}
 
 \end{itemize}
 
